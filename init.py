@@ -1,14 +1,25 @@
-import signup
-import signin
-prompt = input(
-    "Welcome! Are you a new user or already have an account? Type new for new user, old for signing in: ")
-if prompt.lower() == "new":
-    signup.signup()
-    print("Now you can login to your account")
-elif prompt.lower() == "old":
-    success = signin.signin()
-    if success == True:
-        print("Success!")
+import auth
+import getpass
+import time
 
-    else:
-        print("Sign in Faliure. Either email or password is incorrect. Please consider creating a new account")
+print("Welcome!")
+
+print("1. Sign Up")
+print("2. Sign In")
+
+choice = input("Choose an option: ")
+
+email = input("Email: ")
+password = getpass.getpass("Password: ")
+
+if choice == "1":
+    user = auth.signup(email, password)
+    print("Signup successful! Please verify your email before logging in")
+    time.sleep(5)
+
+elif choice == "2":
+    user = auth.signin(email, password)
+    print("Login successful!")
+
+else:
+    print("Invalid choice!")
